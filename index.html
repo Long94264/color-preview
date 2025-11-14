@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>Unity 富文本 & HTML 渐变生成器</title>
+    <meta name="description" content="超自然彩色签名预览" />
+    <link rel="stylesheet" href="CSS/style.css">
+    <meta name="keywords"
+        content="unity gradient, gradient, gradient generator, unity gradient generator, kanati gradient, kanati generator, kanati gradient generator, bbcode generator, bbcode gradient generator, html generator, html gradient generator, Kanati, Kanati Gradient Generator, Unity Gradient Generator" />
+
+    <!--Image Insertion
+        <img src={directory} alt={name} height={params} width={params}>-->
+    <script src="js/textcolorizer.js"></script>
+    <script src="js/jscolor/jscolor.js"></script>
+    <script src="js/jquery.js"></script>
+</head>
+
+<body>
+    <div class="bg" id="bg" />
+    <div id="div_logo">
+        <span style="position:absolute; font-size:10px; top:18px; left:250px;">超自然彩色签名预览
+            <br /><span style='font-family:"Verdana";font-size:35px;'><span style='color:#FF0000;'>彩</span><span
+                    style='color:#FF6D00;'>色</span><span style='color:#FFDA00;'>文</span><span
+                    style='color:#B6FF00;'>本</span> <span style='color:#00FF24;'>生</span><span
+                    style='color:#00FF91;'>成</span><span style='color:#00FEFF;'>器</span></span></span>
+    </div>
+    <div id="div_content">
+        <span style="font-weight:bold;">输入文本：</span><br /><br />
+        <textarea id="input_text"
+            style='width:100%;box-sizing:border-box;'
+            rows="5">蕴灵思之美，成破壁之作</textarea>
+        <br /><br /><span style="font-weight:bold;">选择颜色效果</span><br /><br />
+        <select id="input_effect">
+
+            <option value="1">水平渐变</option>
+            <option value="2">中间渐变</option>
+            <option value="3">三色渐变</option>
+            <option value="4">纯色</option>
+            <option value="5">随机颜色</option>
+            <option value="6">彩虹</option>
+        </select>
+        <br /><br /><span style="font-weight:bold;">选择颜色</span><br /><br />
+        <div style="position:relative;">
+            <div id="color_select1" style="position:absolute; visibility:visible">起始颜色: <input type="color"
+                    id="input_color1" class='color {hash:true,caps:true}' value='#FF0000'><br />结束颜色: <input
+                    type="color" id="input_color2" class='color {hash:true,caps:true}' value='#0000FF'></div>
+            <div type="color" id="color_select2" style="position:absolute; visibility:hidden">起止颜色: <input type="color"
+                    id="input_color3" class='color {hash:true,caps:true}' value='#FF0000'><br />中间颜色: <input
+                    type="color" id="input_color4" class='color {hash:true,caps:true}' value='#0000FF'></div>
+            <div id="color_select3" style="position:absolute; visibility:hidden">起始颜色: <input type="color"
+                    id="input_color5" class='color {hash:true,caps:true}' value='#FF0000'><br />中间颜色: <input
+                    type="color" id="input_color6" class='color {hash:true,caps:true}' value='#0000FF'><br />结束颜色:
+                <input type="color" id="input_color7" class='color {hash:true,caps:true}' value='#00FF00'>
+            </div>
+            <div id="color_select4" style="position:absolute; visibility:hidden">颜色: <input type="color"
+                    id="input_color8" class='color {hash:true,caps:true}' value='#FF0000'></div>
+        <div id="color_select5" style="position:absolute; visibility:hidden"><input type="button" value="随机！"
+            onClick="randomize_colors()"><br />按单词随机:<input type="checkbox"
+                    id="input_colorword" /></div>
+            <div id="color_select6" style="position:absolute; visibility:hidden">彩虹</div>
+        </div>
+        <br /><br /><br /><br /><br /><br />
+        <span style="font-weight:bold;">附加文本设置：</span><br /><br />
+        字号：
+        <select id="input_size">
+            <option value="0">Default</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12">12</option>
+            <option value="13">13</option>
+            <option value="14">14</option>
+            <option value="15">15</option>
+        </select><br />
+    加粗:<input type="checkbox" id="input_bold" /><br />
+    斜体:<input type="checkbox" id="input_italic" /> <br />
+    下划线:<input type="checkbox" id="input_underline" />
+        <br /><br />
+        <span style="font-weight:bold;">预览与代码选项：</span><br /><br />
+        <div id="div_preview"></div>
+        <span style="font-weight:bold;">Unity 富文本代码：</span><br /><br />
+        <textarea id="output_richtext" rows="5" style="width:100%;box-sizing:border-box;" readonly="true"></textarea>
+        <script type="text/javascript">textcolorizer_handle();</script><br /><br /><br /><br />
+        <br>
+        <div id="div_footer">© 琳玲龙工作室</br></div>
+    </div>
+    <br /><br /><br /><br /><br /><br />
+
+</html>
